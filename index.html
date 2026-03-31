@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <title>ધોરણ 8 - સમાનાર્થી અને વિરુદ્ધાર્થી ક્વિઝ</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 20px;
+    }
+    .quiz-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      max-width: 600px;
+      margin: auto;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<h1>ધોરણ 8 - સમાનાર્થી અને વિરુદ્ધાર્થી ક્વિઝ</h1>
+
+<div class="quiz-box">
+  <h2 id="question">પ્રશ્ન લોડ થઇ રહ્યો છે...</h2>
+  <div id="answers"></div>
+  <p id="score"></p>
+</div>
+
+<script>
+const quiz = [
+  {question:"'ખુશી' નો સમાનાર્થી શું છે?",answers:["આનંદ","દુખ","ભય","ક્રોધ"],correct:"આનંદ"},
+  {question:"'દુખ' નો સમાનાર્થી શું છે?",answers:["વેદના","આનંદ","મજા","હાસ્ય"],correct:"વેદના"},
+  {question:"'મોટું' નો વિરુદ્ધાર્થી શું છે?",answers:["નાનું","વિશાળ","મહાન","ભારે"],correct:"નાનું"},
+  {question:"'અંધારું' નો વિરુદ્ધાર્થી શું છે?",answers:["પ્રકાશ","રાત","કાળો","ઘોર"],correct:"પ્રકાશ"},
+  {question:"'ગરમ' નો વિરુદ્ધાર્થી શું છે?",answers:["ઠંડું","ઉકળતું","તાપ","જ્વલંત"],correct:"ઠંડું"},
+  {question:"'ઝડપ' નો સમાનાર્થી શું છે?",answers:["વેग","ધીમું","આલસ","રોકાણ"],correct:"વેग"},
+  {question:"'શાંત' નો સમાનાર્થી શું છે?",answers:["સ્થિર","ઝઘડો","હલચલ","આવાજ"],correct:"સ્થિર"},
+  {question:"'સાચું' નો વિરુદ્ધાર્થી શું છે?",answers:["ખોટું","સત્ય","સારો","યોગ્ય"],correct:"ખોટું"},
+  {question:"'દિવસ' નો વિરુદ્ધાર્થી શું છે?",answers:["રાત","પ્રકાશ","સવાર","બપોર"],correct:"રાત"},
+  {question:"'આવવું' નો વિરુદ્ધાર્થી શું છે?",answers:["જવું","રહવું","બેસવું","ઉઠવું"],correct:"જવું"},
+  {question:"'બુદ્ધિ' નો સમાનાર્થી શું છે?",answers:["અકલ","મૂર્ખતા","ભૂલ","અંધકાર"],correct:"અકલ"},
+  {question:"'મીઠું' નો વિરુદ્ધાર્થી શું છે?",answers:["ખારું","સ્વાદિષ્ટ","મજા","રસદાર"],correct:"ખારું"},
+  {question:"'હિંમત' નો સમાનાર્થી શું છે?",answers:["સાહસ","ડર","ભય","આળસ"],correct:"સાહસ"},
+  {question:"'સુખ' નો વિરુદ્ધાર્થી શું છે?",answers:["દુખ","આનંદ","હાસ્ય","મજા"],correct:"દુખ"},
+  {question:"'સ્વચ્છ' નો વિરુદ્ધાર્થી શું છે?",answers:["મેલુ","સુંદર","શુદ્ધ","સાચું"],correct:"મેલુ"},
+  {question:"'મિત્ર' નો સમાનાર્થી શું છે?",answers:["સાથી","શત્રુ","દુશ્મન","વિરોધી"],correct:"સાથી"},
+  {question:"'શત્રુ' નો વિરુદ્ધાર્થી શું છે?",answers:["મિત્ર","દુશ્મન","વિરોધી","ખોટો"],correct:"મિત્ર"},
+  {question:"'ઉંચું' નો વિરુદ્ધાર્થી શું છે?",answers:["નીચું","મોટું","લાંબું","ભારે"],correct:"નીચું"},
+  {question:"'ધીમું' નો વિરુદ્ધાર્થી શું છે?",answers:["ઝડપ","આલસ","રોકાણ","થંભવું"],correct:"ઝડપ"},
+  {question:"'અમીર' નો વિરુદ્ધાર્થી શું છે?",answers:["ગરીબ","ધનિક","સંપન્ન","મોટો"],correct:"ગરીબ"}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = quiz[currentQuestion];
+  document.getElementById("question").innerText = q.question;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.answers.forEach(answer => {
+    const btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.onclick = () => checkAnswer(answer);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(answer) {
+  if (answer === quiz[currentQuestion].correct) {
+    score++;
+    alert("સાચો જવાબ!");
+  } else {
+    alert("ખોટો જવાબ!");
+  }
+
+  currentQuestion++;
+  if (currentQuestion < quiz.length) {
+    loadQuestion();
+  } else {
+    document.querySelector(".quiz-box").innerHTML = `<h2>તમારો સ્કોર: ${score}/${quiz.length}</h2>`;
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
